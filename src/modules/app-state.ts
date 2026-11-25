@@ -11,6 +11,7 @@ import type { FeedSelection } from 'gtfs-zone-web-common/gtfs/feed-selection';
 import type { BreadcrumbItem } from 'gtfs-zone-web-common/ui/breadcrumb-trail';
 import type { FocusHooks } from 'gtfs-zone-web-common/ui/focus-controller';
 import { ValidatedFocusController } from 'gtfs-zone-web-common/ui/focus-controller';
+import { prepareTreeLocation } from 'gtfs-zone-web-common/gtfs/breadcrumbs';
 import type { PageState } from '../types/page-state';
 import { buildBreadcrumbs, validateState } from './breadcrumbs';
 import type { FeedSession } from './feed-session';
@@ -50,6 +51,7 @@ export class AppState extends ValidatedFocusController<
     super(createPageStateManager(), hooks, {
       breadcrumbs: (state) => buildBreadcrumbs(session, state),
       validate: (state) => validateState(session, state),
+      prepare: (state) => prepareTreeLocation(session.scheduledFeed, state),
     });
 
     // The selection is half of the hash, so any change to it, a modal load or a
@@ -121,16 +123,7 @@ export class AppState extends ValidatedFocusController<
   async finishBoot(pending: PageState): Promise<void> {
     const selection = this.session.selection;
     this.pendingFocus = pending;
-    // The schedule mirrors only the trips something asked for, so a linked
-    // trip is fetched before it is validated.
-    const feed = this.session.scheduledFeed;
-    if (pending.type === 'trip' && pending.trip_id && feed) {
-      await feed
-        .loadTrips([pending.trip_id], { stopTimes: false })
-        .catch((err) => {
-          console.error('[boot] loading the linked trip failed', err);
-        });
-    }
+    await this.pages.prepare(pending);
     this.resolvePendingFocus(false);
     if (!this.pendingFocus) {
       return;
