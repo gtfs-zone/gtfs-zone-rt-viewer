@@ -126,6 +126,7 @@ bottomSheet.onSnapChange((covered) => mapCtrl.setBottomPadding(covered));
 
 // ─── Feed session ─────────────────────────────────────────────────────────────
 const session = new FeedSession();
+mapCtrl.setTripUpdateSource(() => session.tripUpdates);
 
 session.addEventListener('scheduleloaded', (e) => {
   const scheduled = (e as CustomEvent<GTFSScheduled>).detail;
