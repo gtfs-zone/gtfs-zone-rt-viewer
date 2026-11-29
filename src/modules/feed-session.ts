@@ -7,7 +7,7 @@ import type {
 } from 'gtfs-zone-web-common/gtfs/rt-poller';
 import type {
   AlertRecord,
-  TripUpdate,
+  TripUpdateRecord,
 } from 'gtfs-zone-web-common/gtfs/rt-types';
 import type { VehiclePosition } from 'gtfs-zone-web-common/gtfs/rt-types';
 import { FeedSessionBase } from 'gtfs-zone-web-common/gtfs/feed-session';
@@ -395,10 +395,10 @@ export class FeedSession extends FeedSessionBase {
       );
     });
     poller.addEventListener('tripUpdates', (e) => {
-      const detail = (e as CustomEvent<TripUpdate[]>).detail;
+      const detail = (e as CustomEvent<TripUpdateRecord[]>).detail;
       this.withTrips(
         'tripUpdates',
-        detail.map((u) => u.trip?.tripId),
+        detail.map((r) => r.update.trip?.tripId),
         () => {
           if (this.poller !== poller) {
             return;
@@ -406,7 +406,7 @@ export class FeedSession extends FeedSessionBase {
           this.rtCounts.tripUpdates = detail.length;
           this.tripUpdates = detail;
           this.dispatchEvent(
-            new CustomEvent<TripUpdate[]>('tripUpdates', { detail })
+            new CustomEvent<TripUpdateRecord[]>('tripUpdates', { detail })
           );
           this.landed('tripUpdates');
         }
