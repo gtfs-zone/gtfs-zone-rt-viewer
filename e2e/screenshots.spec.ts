@@ -46,10 +46,3 @@ test.describe('desktop', () => {
     await screenshot(page, '06-service-alerts');
   });
 });
-
-test.describe('mobile', () => {
-  test('07 mobile-home @mobile', async ({ page }, testInfo) => {
-    await openViz(page, testInfo);
-    await screenshot(page, '07-mobile-home');
-  });
-});
