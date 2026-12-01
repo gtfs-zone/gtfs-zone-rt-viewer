@@ -1,3 +1,15 @@
+## v0.30.0 (2026-12-01)
+
+### Feat
+
+- **rt**: key trip updates by trip descriptor
+- **navigation**: load a linked trip through the shared prepare hook
+
+### Fix
+
+- **deps**: update gtfs-zone-web-common to v7.23.1
+- **deps**: update dependency gtfs-zone-web-common to v7.20.0
+
 ## v0.29.0 (2026-11-25)
 
 ### Feat
