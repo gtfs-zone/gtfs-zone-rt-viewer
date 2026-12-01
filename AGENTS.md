@@ -27,6 +27,11 @@ consumer. It is not edited here. The dev server restarts itself when
 not watch `node_modules`, so a stale transform can load two copies of a shared
 module (logged as `loaded twice`).
 
+`pnpm common:local` links `../gtfs-zone-web-common` in place of the pinned tag,
+so its edits show up live; `pnpm common:tag` restores the tag. Build and push
+fail while the link is local. `resolve.dedupe` resolves web-common's peers from
+this app, so each one it imports must be a direct dependency here.
+
 ## Conventions
 
 - **Commits**: Conventional Commits, enforced by the `commit-msg` hook. Setup and
