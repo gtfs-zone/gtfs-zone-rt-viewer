@@ -98,7 +98,7 @@ export class AppState extends ValidatedFocusController<
     if (!selection) {
       return { selection: null, complete: false, problem: null, pending };
     }
-    const complete = isComplete(selection);
+    const complete = isComplete(selection, { allowRealtimeOnly: true });
     return {
       selection,
       complete,
@@ -107,7 +107,9 @@ export class AppState extends ValidatedFocusController<
       problem: complete
         ? null
         : t('load.partialLink', {
-            missing: describeMissing(selection).toLowerCase(),
+            missing: describeMissing(selection, {
+              allowRealtimeOnly: true,
+            }).toLowerCase(),
           }),
       pending,
     };

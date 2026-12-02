@@ -117,8 +117,7 @@ export class MapController extends RtMapController<PageState> {
       ? this.feed?.findTrip(loc.trip_id, loc.route_id)
       : undefined;
     const record = this.tripUpdates().find((r) => updateMatches(loc, r));
-    const stopIds =
-      record && this.feed && !scheduled ? this.tripStopIds(record) : [];
+    const stopIds = record && !scheduled ? this.tripStopIds(record) : [];
     const rtShape = this.tripRtShape(loc, record);
     if (stopIds.length || rtShape) {
       this.focusTripStops(resolve, stopIds, rtShape);

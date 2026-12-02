@@ -35,12 +35,13 @@ import {
   type NodeEndpoint,
 } from 'gtfs-zone-web-common/gtfs/realtime-node-page';
 import type { RealtimeEndpointName } from 'gtfs-zone-web-common/gtfs/feed-selection';
+import { hasAnyRealtimeUrl } from 'gtfs-zone-web-common/gtfs/feed-selection';
 import type { VehiclePosition } from 'gtfs-zone-web-common/gtfs/rt-types';
 import { formatNumber } from 'gtfs-zone-web-common/i18n/fmt';
 import { CONFIG } from '../config';
 import type { FeedSession } from './feed-session';
 import type { RenderContext } from './render-context';
-import { homePage } from './home-page';
+import { HOME_ACTIONS, homePage } from './home-page';
 import { t } from '../i18n/messages';
 
 export interface PanelRendererHooks {
@@ -113,10 +114,16 @@ function endpoint(
   };
 }
 
-/** What stands in for the vehicles endpoint on a schedule-only feed. */
-function simulationNote(session: FeedSession): string {
+/**
+ * What stands in for the vehicles endpoint on a schedule-only feed. Undefined
+ * when realtime is loaded without a vehicles endpoint, for the shared
+ * "not configured" text.
+ */
+function simulationNote(session: FeedSession): string | undefined {
   if (!session.simulating) {
-    return `<p class="text-xs opacity-60">${t('status.noRealtime')}</p>`;
+    return hasAnyRealtimeUrl(session.selection?.realtime ?? null)
+      ? undefined
+      : `<p class="text-xs opacity-60">${t('status.noRealtime')}</p>`;
   }
   const running = session.scheduledRunning;
   const shown = session.rtCounts.vehicles;
@@ -159,6 +166,7 @@ function renderPage(
       return schedulePage(ctx, {
         source: scheduleSource(ctx.session),
         mapIssues: mapIssues(),
+        addScheduleAction: HOME_ACTIONS.openLoad,
       });
     case 'feed_info':
       return feedInfoPage(ctx);
