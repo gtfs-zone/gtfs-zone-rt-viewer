@@ -24,8 +24,7 @@ Shared modules come from
 ## Releasing
 
 ```bash
-cz bump        # on main; tags vX.Y.Z
-git push origin main --tags
+gh workflow run release.yml   # cz bump on main, pushes the commit and tag vX.Y.Z
 ```
 
 CI builds on the tag and publishes `dist/` to GitHub Pages.
