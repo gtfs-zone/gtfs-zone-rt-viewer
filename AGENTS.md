@@ -7,6 +7,7 @@ Static frontend for visualizing GTFS Realtime feeds, deployed to
 
 ```bash
 pnpm vuln         # osv-scanner vulnerability gate
+pnpm e2e          # screenshot specs (Playwright, web-common preset)
 ```
 
 ## Architecture
@@ -35,8 +36,12 @@ this app, so each one it imports must be a direct dependency here.
 
 - **Commits**: Conventional Commits, enforced by the `commit-msg` hook. Setup and
   release are in [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Verification**: no Playwright or other browser automation. Stop at
-  `pnpm typecheck` / `pnpm build` and hand off; the user checks in the browser.
+- **Verification**: stop at `pnpm typecheck` / `pnpm build` and hand off; the
+  user checks in the browser.
+- **Screenshots**: `e2e/screenshots.spec.ts` loads web-common's MBTA demo feed
+  with realtime payloads built from it (`e2e/rt-feed.ts`), served from a
+  fixture host. `screenshots.yml` runs it on pull requests and main (Argos) and
+  on `v*` tags (also to data.gtfs.zone/screenshots/viz-rt/).
 - **UI**: conventions live in gtfs-zone-web-common's `AGENTS.md`.
 - **Plans**: write plans to `CURRENT_PLAN.md` at the repo root as a
   checklist (`- [ ]`), ticked off as work lands. It is neither tracked nor

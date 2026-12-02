@@ -1,3 +1,9 @@
+## v0.30.1 (2026-12-02)
+
+### Fix
+
+- **deps**: update dependency gtfs-zone-web-common to v7.25.0
+
 ## v0.30.0 (2026-12-01)
 
 ### Feat
