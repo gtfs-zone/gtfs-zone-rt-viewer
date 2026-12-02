@@ -16,6 +16,8 @@ import {
 import { buildRtFixture, type RtFixture } from './rt-feed';
 
 const MAP_PATH = 'gtfsViz.mapCtrl.map';
+/** web-common's vehicle marker layers (`map/layer-manager.ts`). */
+const VEHICLE_LAYERS = ['vehicles-dot', 'vehicles-arrow'];
 const HOST = 'https://fixtures.gtfs.zone.test';
 const SCHEDULED_URL = `${HOST}/mbta-demo.zip`;
 const RT_URLS = {
@@ -74,6 +76,34 @@ async function serveFeeds(page: Page): Promise<void> {
   });
 }
 
+/** Wait until vehicle markers are rendered on the map, not only parsed. */
+async function waitForVehiclesDrawn(page: Page): Promise<void> {
+  await page.waitForFunction(
+    (layers) => {
+      const map = (
+        window as unknown as {
+          gtfsViz: {
+            mapCtrl: {
+              map: {
+                getLayer(id: string): unknown;
+                queryRenderedFeatures(o: { layers: string[] }): unknown[];
+              } | null;
+            };
+          };
+        }
+      ).gtfsViz.mapCtrl.map;
+      const present = layers.filter((id) => map?.getLayer(id));
+      return (
+        map !== null &&
+        present.length > 0 &&
+        map.queryRenderedFeatures({ layers: present }).length > 0
+      );
+    },
+    VEHICLE_LAYERS,
+    { timeout: 60_000 }
+  );
+}
+
 /**
  * Open the app on a link naming the fixture feeds, focused on `params` (a
  * page's hash params, e.g. `{ type: 'route', route: '1' }`), and wait until
@@ -106,5 +136,6 @@ export async function openViz(
     undefined,
     { timeout: 60_000 }
   );
+  await waitForVehiclesDrawn(page);
   await settle(page, 1500);
 }
