@@ -1,3 +1,10 @@
+## v0.31.0 (2026-12-02)
+
+### Feat
+
+- show realtime stops, shapes and trip modifications
+- **map**: focus the stops of a trip the schedule lacks
+
 ## v0.30.1 (2026-12-02)
 
 ### Fix
