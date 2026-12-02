@@ -7,6 +7,10 @@ import type {
 } from 'gtfs-zone-web-common/gtfs/rt-poller';
 import type {
   AlertRecord,
+  RtExtras,
+  RtShapeRecord,
+  RtStopRecord,
+  RtTripModificationsRecord,
   TripUpdateRecord,
 } from 'gtfs-zone-web-common/gtfs/rt-types';
 import type { VehiclePosition } from 'gtfs-zone-web-common/gtfs/rt-types';
@@ -265,6 +269,14 @@ export class FeedSession extends FeedSessionBase {
     this.vehicles = new Map();
     this.alerts = new Map();
     this.tripUpdates = [];
+    this.rtStops = new Map();
+    this.rtShapes = new Map();
+    this.tripModifications = new Map();
+    this.dispatchEvent(
+      new CustomEvent<RtExtras>('extras', {
+        detail: { stops: [], shapes: [], tripModifications: [] },
+      })
+    );
   }
 
   /** The simulation stops with the schedule it reads. */
@@ -425,6 +437,25 @@ export class FeedSession extends FeedSessionBase {
         );
         this.landed('alerts');
       });
+    });
+
+    // Stop, Shape and TripModifications entities need no keying, so they
+    // apply at once.
+    poller.addEventListener('extras', (e) => {
+      const detail = (e as CustomEvent<RtExtras>).detail;
+      if (this.poller !== poller) {
+        return;
+      }
+      this.rtStops = new Map<string, RtStopRecord>(
+        detail.stops.map((s) => [s.id, s])
+      );
+      this.rtShapes = new Map<string, RtShapeRecord>(
+        detail.shapes.map((s) => [s.id, s])
+      );
+      this.tripModifications = new Map<string, RtTripModificationsRecord>(
+        detail.tripModifications.map((m) => [m.id, m])
+      );
+      this.dispatchEvent(new CustomEvent<RtExtras>('extras', { detail }));
     });
 
     poller.start();
