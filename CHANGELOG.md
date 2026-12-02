@@ -1,3 +1,13 @@
+## v0.32.0 (2026-12-02)
+
+### Feat
+
+- load realtime feeds without a schedule
+
+### Fix
+
+- **deps**: bump gtfs-zone-web-common to v7.29.0
+
 ## v0.31.0 (2026-12-02)
 
 ### Feat
