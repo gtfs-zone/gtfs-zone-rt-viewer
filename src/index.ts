@@ -126,6 +126,8 @@ bottomSheet.onSnapChange((covered) => mapCtrl.setBottomPadding(covered));
 
 // ─── Feed session ─────────────────────────────────────────────────────────────
 const session = new FeedSession();
+// The screenshot specs in e2e/ wait on this map and session.
+(window as unknown as { gtfsViz: unknown }).gtfsViz = { mapCtrl, session };
 
 session.addEventListener('scheduleloaded', (e) => {
   const scheduled = (e as CustomEvent<GTFSScheduled>).detail;
