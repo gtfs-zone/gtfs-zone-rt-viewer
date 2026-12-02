@@ -1453,11 +1453,11 @@ packages:
     engines: {node: '>=22'}
 
   gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc}
+    resolution: {gitHosted: true, integrity: sha512-JEkNUo2gp/v6c6XkbygHQpYmeTuxxio+61Af54lIkJ520E0woqB7Q/SZ4Coanylz1WNUfJZOTknrKPj5jRhLTw==, tarball: https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc}
     version: 0.2.0
 
   gtfs-zone-web-common@https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/a06e619034e7701f33441c8453d2bcc3487281f7:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/a06e619034e7701f33441c8453d2bcc3487281f7}
+    resolution: {gitHosted: true, integrity: sha512-YPNzyt0M7wxO4uAgs7EQ4Ki8XJFQaTosVzYNCMkqGsNibziiCHtxHN1P8zklMWHOy319mVbTdstxCk7ir3aEoQ==, tarball: https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/a06e619034e7701f33441c8453d2bcc3487281f7}
     version: 7.25.0
     peerDependencies:
       '@argos-ci/playwright': '*'
