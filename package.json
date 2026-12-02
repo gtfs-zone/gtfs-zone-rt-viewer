@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
+    "prebuild": "sh node_modules/gtfs-zone-web-common/bin/common-link.sh check",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run typecheck && pnpm run lint && pnpm run knip",
@@ -16,7 +17,9 @@
     "format": "prettier --write src/ vite.config.js",
     "knip": "knip",
     "vuln": "sh scripts/vuln-gate.sh",
-    "commit": "cz commit"
+    "commit": "cz commit",
+    "common:local": "sh node_modules/gtfs-zone-web-common/bin/common-link.sh local",
+    "common:tag": "sh node_modules/gtfs-zone-web-common/bin/common-link.sh tag"
   },
   "keywords": [
     "gtfs",
@@ -50,8 +53,9 @@
     "fflate": "^0.8.3",
     "gtfs-realtime-bindings": "^2.2.0",
     "gtfs-zone-vocab": "github:gtfs-zone/gtfs-zone-vocab#v0.2.0",
-    "gtfs-zone-web-common": "github:gtfs-zone/gtfs-zone-web-common#v7.22.0",
+    "gtfs-zone-web-common": "github:gtfs-zone/gtfs-zone-web-common#v7.26.0",
     "maplibre-gl": "^6.11.2",
-    "papaparse": "^5.7.0"
+    "papaparse": "^5.7.0",
+    "zod": "^4.6.7"
   }
 }
