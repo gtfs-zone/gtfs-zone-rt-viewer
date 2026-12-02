@@ -92,7 +92,7 @@ export function alertLabel(session: FeedSession, alertId: string): string {
 function treeSource(session: FeedSession): RtTreeSource {
   const feed = session.scheduledFeed;
   return {
-    ...scheduledCrumbSource(feed, session.rtStops),
+    ...scheduledCrumbSource(feed, session),
     hasFeedInfo: () => (feed?.feedInfo.length ?? 0) > 0,
     vehicle(key) {
       const vehicle = session.vehicles.get(key);

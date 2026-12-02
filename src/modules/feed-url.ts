@@ -34,6 +34,7 @@ import type {
   RealtimeSource,
   ScheduledSource,
 } from 'gtfs-zone-web-common/gtfs/feed-selection';
+import { hasAnyRealtimeUrl } from 'gtfs-zone-web-common/gtfs/feed-selection';
 import { t } from '../i18n/messages';
 
 const UPLOAD_PREFIX = 'upload:';
@@ -50,7 +51,12 @@ const PARAM_KEYS = [
 
 /** True when a link can restore this selection in full. */
 export function isReproducible(sel: FeedSelection | null): boolean {
-  return sel?.scheduled?.kind === 'url';
+  if (!sel) {
+    return false;
+  }
+  return sel.scheduled
+    ? sel.scheduled.kind === 'url'
+    : hasAnyRealtimeUrl(sel.realtime);
 }
 
 /**

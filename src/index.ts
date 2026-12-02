@@ -135,10 +135,17 @@ mapCtrl.setTripModificationsSource(() => session.tripModifications);
 (window as unknown as { gtfsViz: unknown }).gtfsViz = { mapCtrl, session };
 
 session.addEventListener('scheduleloaded', (e) => {
-  const scheduled = (e as CustomEvent<GTFSScheduled>).detail;
-  // `loadScheduledFeed` replaces the previous feed's data in place — no explicit
-  // clear, which would only cost an extra empty repaint.
-  mapCtrl.loadScheduledFeed(scheduled);
+  const scheduled = (e as CustomEvent<GTFSScheduled | null>).detail;
+  if (scheduled) {
+    // `loadScheduledFeed` replaces the previous feed's data in place — no
+    // explicit clear, which would only cost an extra empty repaint.
+    mapCtrl.loadScheduledFeed(scheduled);
+  } else {
+    // A load without a schedule has no feed extent, so the map frames the
+    // first vehicles drawn instead.
+    mapCtrl.clearScheduledFeed();
+    mapCtrl.fitVehiclesOnce();
+  }
   // Blank the vehicles layer for the new feed: `startPoller` resets the
   // session's vehicle map, but if the first poll on the new feed fails the old
   // feed's markers would otherwise linger on the map.
@@ -370,6 +377,7 @@ async function boot(): Promise<void> {
       linkedWith,
       library,
       realtimeOnly: true,
+      allowRealtimeOnly: true,
     });
     linkedWith = undefined;
     seed = null;
@@ -483,6 +491,7 @@ async function openLoadModal(): Promise<void> {
   const result = await showLoadModal(session.selection, {
     library: session.library(),
     realtimeOnly: true,
+    allowRealtimeOnly: true,
   });
   if (result && !(await loadModalResult(result))) {
     showFeedControls();

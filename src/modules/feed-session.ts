@@ -136,15 +136,24 @@ export class FeedSession extends FeedSessionBase {
   /**
    * Load a complete selection: the schedule first, then the RT poller if it
    * names an endpoint. `storedId` restores that stored feed instead of
-   * fetching the schedule.
+   * fetching the schedule. A selection with no schedule clears the current
+   * one and starts only the poller.
    */
   async load(selection: FeedSelection, storedId?: string): Promise<void> {
-    if (!isComplete(selection)) {
+    if (!isComplete(selection, { allowRealtimeOnly: true })) {
       throw new Error(t('load.incomplete'));
     }
     const previous = this.selection;
     this.selection = selection;
-    const scheduled = selection.scheduled!;
+    const scheduled = selection.scheduled;
+    if (!scheduled) {
+      this.stopPoller();
+      this.stopSimulation();
+      this.clearSchedule();
+      this.startPoller(selection);
+      this.emitChange();
+      return;
+    }
     if (scheduled.kind === 'file') {
       storedId ??= this.uploadFiles.get(scheduled.file);
     }
