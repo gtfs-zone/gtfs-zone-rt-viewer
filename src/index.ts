@@ -7,9 +7,12 @@ import {
   wireAutoZoomControl,
 } from 'gtfs-zone-web-common/map/auto-zoom';
 import { MapController } from './map-controller';
-import type { VehiclePosition } from 'gtfs-zone-web-common/gtfs/rt-types';
 import type { GTFSScheduled } from 'gtfs-zone-web-common/gtfs/scheduled';
-import type { AlertRecord } from 'gtfs-zone-web-common/gtfs/rt-types';
+import type {
+  AlertRecord,
+  RtExtras,
+  VehiclePosition,
+} from 'gtfs-zone-web-common/gtfs/rt-types';
 import {
   setHelpPages,
   showHelpPageOnce,
@@ -127,6 +130,7 @@ bottomSheet.onSnapChange((covered) => mapCtrl.setBottomPadding(covered));
 // ─── Feed session ─────────────────────────────────────────────────────────────
 const session = new FeedSession();
 mapCtrl.setTripUpdateSource(() => session.tripUpdates);
+mapCtrl.setTripModificationsSource(() => session.tripModifications);
 
 session.addEventListener('scheduleloaded', (e) => {
   const scheduled = (e as CustomEvent<GTFSScheduled>).detail;
@@ -140,6 +144,9 @@ session.addEventListener('scheduleloaded', (e) => {
 });
 session.addEventListener('vehicles', (e) => {
   mapCtrl.showVehicles((e as CustomEvent<VehiclePosition[]>).detail);
+});
+session.addEventListener('extras', (e) => {
+  mapCtrl.showRealtimeExtras((e as CustomEvent<RtExtras>).detail);
 });
 session.addEventListener('alerts', (e) => {
   renderAlertBadges((e as CustomEvent<AlertRecord[]>).detail);

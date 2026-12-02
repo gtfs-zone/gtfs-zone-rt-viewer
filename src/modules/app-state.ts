@@ -130,7 +130,7 @@ export class AppState extends ValidatedFocusController<
     }
 
     const retry = (): void => this.resolvePendingFocus(false);
-    const kinds = ['vehicles', 'tripUpdates', 'alerts'] as const;
+    const kinds = ['vehicles', 'tripUpdates', 'alerts', 'extras'] as const;
     for (const kind of kinds) {
       this.session.addEventListener(kind, retry);
     }

@@ -14,6 +14,7 @@ import { describeSelection } from 'gtfs-zone-web-common/gtfs/feed-selection';
 import type { FeedSession } from './feed-session';
 import { vehicleDisplayName } from 'gtfs-zone-web-common/gtfs/entity-render';
 import { tripInRealtime } from 'gtfs-zone-web-common/gtfs/trip-page';
+import { tripModificationsLabel } from 'gtfs-zone-web-common/gtfs/trip-modifications';
 import { t } from '../i18n/messages';
 
 /**
@@ -91,7 +92,7 @@ export function alertLabel(session: FeedSession, alertId: string): string {
 function treeSource(session: FeedSession): RtTreeSource {
   const feed = session.scheduledFeed;
   return {
-    ...scheduledCrumbSource(feed),
+    ...scheduledCrumbSource(feed, session.rtStops),
     hasFeedInfo: () => (feed?.feedInfo.length ?? 0) > 0,
     vehicle(key) {
       const vehicle = session.vehicles.get(key);
@@ -101,6 +102,10 @@ function treeSource(session: FeedSession): RtTreeSource {
       return session.alerts.has(alertId)
         ? { label: alertLabel(session, alertId) }
         : null;
+    },
+    tripModifications(id) {
+      const record = session.tripModifications.get(id);
+      return record ? { label: tripModificationsLabel(record) } : null;
     },
     realtimeTrip: (loc) => tripInRealtime(session, loc),
   };
@@ -130,6 +135,7 @@ const RENDERED: ReadonlySet<PageState['type']> = new Set([
   'stop',
   'vehicle',
   'alert',
+  'trip_modifications',
 ]);
 
 /**

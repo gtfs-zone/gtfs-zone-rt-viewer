@@ -27,6 +27,7 @@ import { stopPage } from 'gtfs-zone-web-common/gtfs/stop-page';
 import type { RtPageHooks } from 'gtfs-zone-web-common/gtfs/rt-page';
 import { vehiclePage } from 'gtfs-zone-web-common/gtfs/vehicle-page';
 import { tripPage } from 'gtfs-zone-web-common/gtfs/trip-page';
+import { tripModificationsPage } from 'gtfs-zone-web-common/gtfs/trip-modifications';
 import {
   serviceAlertsPage,
   tripUpdatesPage,
@@ -63,11 +64,16 @@ export class PanelRenderer extends RtPanel<PageState> {
   ) {
     // `change` carries endpoint status and schedule load state for Home and
     // the realtime nodes.
-    super(host, session, ['vehicles', 'tripUpdates', 'alerts', 'change'], {
-      ...hooks,
-      renderPage: (state, rt) =>
-        renderPage({ session, href: hooks.href }, rt, state, hooks.mapIssues),
-    });
+    super(
+      host,
+      session,
+      ['vehicles', 'tripUpdates', 'alerts', 'extras', 'change'],
+      {
+        ...hooks,
+        renderPage: (state, rt) =>
+          renderPage({ session, href: hooks.href }, rt, state, hooks.mapIssues),
+      }
+    );
   }
 }
 
@@ -168,6 +174,10 @@ function renderPage(
       return tripUpdatesPage(ctx, rt(), {
         endpoint: endpoint(ctx.session, 'tripUpdates'),
         tripLink: LINKS.tripLink,
+        modificationsLink: (id): PageState => ({
+          type: 'trip_modifications',
+          modifications_id: id,
+        }),
       });
     case 'service_alerts':
       return serviceAlertsPage(ctx, {
@@ -183,5 +193,7 @@ function renderPage(
       return vehiclePage(ctx, rt(), state.vehicle_key);
     case 'alert':
       return alertPage(ctx, state.alert_id);
+    case 'trip_modifications':
+      return tripModificationsPage(ctx, state.modifications_id);
   }
 }
