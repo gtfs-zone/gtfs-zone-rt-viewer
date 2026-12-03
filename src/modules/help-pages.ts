@@ -21,6 +21,7 @@ import {
   mapKeyCircle,
   mapKeyLine,
   mapKeyRow,
+  realtimeKeyRows,
   renderMapKey,
 } from 'gtfs-zone-web-common/gtfs/map-key';
 import { t } from '../i18n/messages';
@@ -112,6 +113,7 @@ const mapKeyPage: HelpPage = {
           mapKeyCircle('#94a3b8', '#0f172a'),
           t('help.mapKey.unmatched')
         ),
+        realtimeKeyRows(),
       ].join(''),
     }),
 };

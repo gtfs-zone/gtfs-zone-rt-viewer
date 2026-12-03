@@ -57,6 +57,7 @@ import { FeedSession } from './modules/feed-session';
 import { AppState } from './modules/app-state';
 import { PanelRenderer } from './modules/panel-renderer';
 import { pageTitle } from 'gtfs-zone-web-common/ui/breadcrumb-trail';
+import { RtIndex } from 'gtfs-zone-web-common/gtfs/rt-index';
 import { isActiveNow } from 'gtfs-zone-web-common/gtfs/alerts';
 import { HOME_ACTIONS } from './modules/home-page';
 import { alertLabel } from './modules/breadcrumbs';
@@ -131,6 +132,7 @@ bottomSheet.onSnapChange((covered) => mapCtrl.setBottomPadding(covered));
 const session = new FeedSession();
 mapCtrl.setTripUpdateSource(() => session.tripUpdates);
 mapCtrl.setTripModificationsSource(() => session.tripModifications);
+mapCtrl.setAlertSource((id) => session.alerts.get(id));
 // The screenshot specs in e2e/ wait on this map and session.
 (window as unknown as { gtfsViz: unknown }).gtfsViz = { mapCtrl, session };
 
@@ -152,14 +154,26 @@ session.addEventListener('scheduleloaded', (e) => {
   mapCtrl.clearVehicles();
 });
 session.addEventListener('vehicles', (e) => {
+  const index = new RtIndex(session);
+  mapCtrl.setVehicleDelaySource((v) => index.delayForVehicle(v));
   mapCtrl.showVehicles((e as CustomEvent<VehiclePosition[]>).detail);
 });
 session.addEventListener('extras', (e) => {
   mapCtrl.showRealtimeExtras((e as CustomEvent<RtExtras>).detail);
 });
 session.addEventListener('alerts', (e) => {
-  renderAlertBadges((e as CustomEvent<AlertRecord[]>).detail);
+  const records = (e as CustomEvent<AlertRecord[]>).detail;
+  renderAlertBadges(records);
+  mapCtrl.showStopAlerts(records);
+  // An alert page opened before its alert arrived (a link) frames it now.
+  if (unframedAlert && session.alerts.has(unframedAlert.alert_id)) {
+    mapCtrl.focus(unframedAlert);
+    unframedAlert = null;
+  }
 });
+
+/** The focused alert page whose alert the map has not seen yet. */
+let unframedAlert: Extract<PageState, { type: 'alert' }> | null = null;
 
 /**
  * The navbar and dock badges count only alerts active now: a feed routinely
@@ -238,6 +252,10 @@ const appState = new AppState(session, {
     }
     // After the sheet moves, so the camera knows how much of the map is covered.
     mapCtrl.focus(state);
+    unframedAlert =
+      state.type === 'alert' && !session.alerts.has(state.alert_id)
+        ? state
+        : null;
   },
 });
 
