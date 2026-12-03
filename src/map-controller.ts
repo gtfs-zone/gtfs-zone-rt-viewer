@@ -4,6 +4,7 @@ import type { PageState } from './types/page-state';
 import type { MapFocusTarget } from 'gtfs-zone-web-common/map/layer-manager';
 import { RtMapController } from 'gtfs-zone-web-common/map/rt-map-controller';
 import type {
+  AlertRecord,
   RtTripModificationsRecord,
   TripUpdateRecord,
   VehiclePosition,
@@ -24,6 +25,8 @@ export class MapController extends RtMapController<PageState> {
     string,
     RtTripModificationsRecord
   > = () => new Map();
+  /** Looks up an alert by id, read when one is focused. */
+  private alertById: (id: string) => AlertRecord | undefined = () => undefined;
 
   constructor() {
     super(
@@ -49,6 +52,10 @@ export class MapController extends RtMapController<PageState> {
 
   setTripUpdateSource(source: () => readonly TripUpdateRecord[]): void {
     this.tripUpdates = source;
+  }
+
+  setAlertSource(source: (id: string) => AlertRecord | undefined): void {
+    this.alertById = source;
   }
 
   setTripModificationsSource(
@@ -135,8 +142,16 @@ export class MapController extends RtMapController<PageState> {
       case 'home':
         this.focusHome();
         return;
+      case 'alert': {
+        const record = this.alertById(state.alert_id);
+        if (record) {
+          this.focusAlert(record.alert);
+        } else {
+          this.focusNone();
+        }
+        return;
+      }
       // These pages have no geometry of their own; nothing to highlight or fly to.
-      case 'alert':
       case 'schedule':
       case 'feed_info':
       case 'agency':
