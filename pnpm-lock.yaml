@@ -34,7 +34,7 @@ importers:
         version: https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc
       gtfs-zone-web-common:
         specifier: github:gtfs-zone/gtfs-zone-web-common#v7.31.0
-        version: https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/bfb68177aa16f7c93de6e72f50495daf948ff013(@argos-ci/playwright@7.10.4(@types/node@24.19.4))(@leeoniya/ufuzzy@1.0.19)(@maplibre/geojson-vt@6.3.3)(@maplibre/vt-pbf@4.3.3)(@playwright/test@1.65.1)(fflate@0.8.3)(gtfs-realtime-bindings@2.2.0)(gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc)(maplibre-gl@6.20.0)(papaparse@5.7.1)(pmtiles@4.5.0)(zod@4.6.7)
+        version: https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/bfb68177aa16f7c93de6e72f50495daf948ff013(@argos-ci/playwright@7.10.5(@types/node@24.19.4))(@leeoniya/ufuzzy@1.0.19)(@maplibre/geojson-vt@6.3.3)(@maplibre/vt-pbf@4.3.3)(@playwright/test@1.65.2)(fflate@0.8.3)(gtfs-realtime-bindings@2.2.0)(gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc)(maplibre-gl@6.20.0)(papaparse@5.7.1)(pmtiles@4.5.0)(zod@4.6.7)
       maplibre-gl:
         specifier: ^6.11.2
         version: 6.20.0
@@ -47,13 +47,13 @@ importers:
     devDependencies:
       '@argos-ci/playwright':
         specifier: ^7.10.4
-        version: 7.10.4(@types/node@24.19.4)
+        version: 7.10.5(@types/node@24.19.4)
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0))
       '@playwright/test':
         specifier: ^1.65.1
-        version: 1.65.1
+        version: 1.65.2
       '@types/geojson':
         specifier: ^7946.0.16
         version: 7946.0.16
@@ -74,7 +74,7 @@ importers:
         version: 10.1.9(eslint@10.16.0(jiti@2.7.0))
       knip:
         specifier: ^6.39.0
-        version: 6.49.0
+        version: 6.50.0
       pmtiles:
         specifier: ^4.5.0
         version: 4.5.0
@@ -100,20 +100,20 @@ packages:
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
 
-  '@argos-ci/api-client@0.37.0':
-    resolution: {integrity: sha512-QV6TTqnnVJKG2S7nXo3cLYgiER7Ih0nO3sOk5irZsWTQe+jvWJpZRMl0vX+ngiEntkfQW/p+TlcGaEtTskPeyg==}
+  '@argos-ci/api-client@0.38.0':
+    resolution: {integrity: sha512-7bRT3SpCQFMbcPSMxquOPj+tVvMGLoPcFAd2ZO/EEHY3FvJ2OIswvyhW+lRm1kzCoqNgDtPvL1M+uXAL9U+sgw==}
     engines: {node: '>=22.0.0'}
 
   '@argos-ci/browser@6.6.1':
     resolution: {integrity: sha512-duIrTsl7FM3tQsh8IqSkfr5+DBXoODOHC8l4sv7s1Vp1BgjfNcF1xI6meDap6avZpG2oUCiJAb10rZCqUWlKsQ==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/core@6.10.1':
-    resolution: {integrity: sha512-q7ZnZLMsfG7JOyODol55bkkkVpb9hZsKV/CMKt57lLLNs74PounCFZsM1Rtz42MVIIE/F2iBr7B5OwYrdhiRCg==}
+  '@argos-ci/core@6.11.0':
+    resolution: {integrity: sha512-lGcIzxmksjWZvCSYtiwCQblvNL85j/ujT4jVC8CAtVagMwFzkzI+50IJC6LhfuzBsEHapHL4+CTKLW3w5BExuA==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/playwright@7.10.4':
-    resolution: {integrity: sha512-WyeE+rZJGbBKCvS4Eg4VPzFLaLX6H+TeEydaaKFqbqhtUkcPzaZPtZrJsonJdO1rZA2AEiXtnJo02j7FksbTJQ==}
+  '@argos-ci/playwright@7.10.5':
+    resolution: {integrity: sha512-6fb9/1ffc4TvqC/xDvc61VXw36FK8LSC5rdA/mJsRVsa99hgsq5LC86Y5YF9ZXpqySfXPH7xr8Tnsr+xufMmtA==}
     engines: {node: '>=22.0.0'}
 
   '@argos-ci/util@4.4.0':
@@ -846,8 +846,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1455,6 +1455,10 @@ packages:
     engines: {node: '>=12'}
     deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
+  globster@1.0.0:
+    resolution: {integrity: sha512-APS1ERVB06jZGI7HCr323vfva/KBXaZSPruNagnawp6UnKyGR823oVCRDAwETTHd7EI73outBLz2WNfUdS15+Q==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
@@ -1463,7 +1467,7 @@ packages:
     engines: {node: '>=22'}
 
   gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc}
+    resolution: {gitHosted: true, integrity: sha512-JEkNUo2gp/v6c6XkbygHQpYmeTuxxio+61Af54lIkJ520E0woqB7Q/SZ4Coanylz1WNUfJZOTknrKPj5jRhLTw==, tarball: https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc}
     version: 0.2.0
 
   gtfs-zone-web-common@https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/bfb68177aa16f7c93de6e72f50495daf948ff013:
@@ -1573,8 +1577,8 @@ packages:
   klaw@3.0.0:
     resolution: {integrity: sha512-0Fo5oir+O9jnXu5EefYbVK+mHMBeEVEy2cmctR1O1NECcCkPRreJKrS6Qt/j3KC2C148Dfo9i3pCmCMsdqGr0g==}
 
-  knip@6.49.0:
-    resolution: {integrity: sha512-8Gf4R0xcJx1NdNKfr6gOGgSVBE1flB+KHPKPybDTKJ/hPtnswxyFE7Zpsk71kBvzAKReezakbe3DbQ0qAT4vzA==}
+  knip@6.50.0:
+    resolution: {integrity: sha512-Z7bBHdRKZoj/mXV7SRbvnoy8A/81z5GpJihjGX9r1OfUJw/LQv+E9PlQ7qkSrWIZ0DDnc87S9OvmsJQ2BxFGOg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -1817,13 +1821,13 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.65.1:
-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2115,7 +2119,7 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
-  '@argos-ci/api-client@0.37.0':
+  '@argos-ci/api-client@0.38.0':
     dependencies:
       debug: 4.4.3
       openapi-fetch: 0.17.0
@@ -2125,9 +2129,9 @@ snapshots:
 
   '@argos-ci/browser@6.6.1': {}
 
-  '@argos-ci/core@6.10.1(@types/node@24.19.4)':
+  '@argos-ci/core@6.11.0(@types/node@24.19.4)':
     dependencies:
-      '@argos-ci/api-client': 0.37.0
+      '@argos-ci/api-client': 0.38.0
       '@argos-ci/util': 4.4.0
       convict: 6.2.5
       debug: 4.4.3
@@ -2140,10 +2144,10 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/playwright@7.10.4(@types/node@24.19.4)':
+  '@argos-ci/playwright@7.10.5(@types/node@24.19.4)':
     dependencies:
       '@argos-ci/browser': 6.6.1
-      '@argos-ci/core': 6.10.1(@types/node@24.19.4)
+      '@argos-ci/core': 6.11.0(@types/node@24.19.4)
       '@argos-ci/util': 4.4.0
       chalk: 6.0.1
       debug: 4.4.3
@@ -2648,9 +2652,9 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.24.2':
     optional: true
 
-  '@playwright/test@1.65.1':
+  '@playwright/test@1.65.2':
     dependencies:
-      playwright: 1.65.1
+      playwright: 1.65.2
 
   '@rollup/rollup-android-arm-eabi@4.69.1':
     optional: true
@@ -3239,6 +3243,10 @@ snapshots:
       minimatch: 5.1.9
       once: 1.4.0
 
+  globster@1.0.0:
+    dependencies:
+      picomatch: 4.0.7
+
   graceful-fs@4.2.12: {}
 
   gtfs-realtime-bindings@2.2.0:
@@ -3248,7 +3256,7 @@ snapshots:
 
   gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc: {}
 
-  gtfs-zone-web-common@https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/bfb68177aa16f7c93de6e72f50495daf948ff013(@argos-ci/playwright@7.10.4(@types/node@24.19.4))(@leeoniya/ufuzzy@1.0.19)(@maplibre/geojson-vt@6.3.3)(@maplibre/vt-pbf@4.3.3)(@playwright/test@1.65.1)(fflate@0.8.3)(gtfs-realtime-bindings@2.2.0)(gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc)(maplibre-gl@6.20.0)(papaparse@5.7.1)(pmtiles@4.5.0)(zod@4.6.7):
+  gtfs-zone-web-common@https://codeload.github.com/gtfs-zone/gtfs-zone-web-common/tar.gz/bfb68177aa16f7c93de6e72f50495daf948ff013(@argos-ci/playwright@7.10.5(@types/node@24.19.4))(@leeoniya/ufuzzy@1.0.19)(@maplibre/geojson-vt@6.3.3)(@maplibre/vt-pbf@4.3.3)(@playwright/test@1.65.2)(fflate@0.8.3)(gtfs-realtime-bindings@2.2.0)(gtfs-zone-vocab@https://codeload.github.com/gtfs-zone/gtfs-zone-vocab/tar.gz/a7147fcfb69f6076b636a1ac287f1d86ebdce2bc)(maplibre-gl@6.20.0)(papaparse@5.7.1)(pmtiles@4.5.0)(zod@4.6.7):
     dependencies:
       '@leeoniya/ufuzzy': 1.0.19
       '@maplibre/geojson-vt': 6.3.3
@@ -3259,8 +3267,8 @@ snapshots:
       papaparse: 5.7.1
       zod: 4.6.7
     optionalDependencies:
-      '@argos-ci/playwright': 7.10.4(@types/node@24.19.4)
-      '@playwright/test': 1.65.1
+      '@argos-ci/playwright': 7.10.5(@types/node@24.19.4)
+      '@playwright/test': 1.65.2
       gtfs-realtime-bindings: 2.2.0
       pmtiles: 4.5.0
 
@@ -3337,17 +3345,17 @@ snapshots:
     dependencies:
       graceful-fs: 4.2.12
 
-  knip@6.49.0:
+  knip@6.50.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.3
+      globster: 1.0.0
       jiti: 2.7.0
       oxc-parser: 0.160.0
       oxc-resolver: 11.24.2
       picomatch: 4.0.7
       smol-toml: 1.9.1
       strip-json-comments: 5.0.3
-      tinyglobby: 0.2.17
       unbash: 6.0.5
       yaml: 2.9.1
     transitivePeerDependencies:
@@ -3605,11 +3613,11 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.65.1: {}
+  playwright-core@1.65.2: {}
 
-  playwright@1.65.1:
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.65.1
+      playwright-core: 1.65.2
 
   pmtiles@4.5.0:
     dependencies:
