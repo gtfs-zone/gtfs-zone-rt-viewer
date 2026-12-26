@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   screenshots:
-    uses: gtfs-zone/.github/.github/workflows/screenshots.yml@main
+    uses: gtfs-zone/.github/.github/workflows/screenshots.yml@b1725f94a057482004b7071815d1b0404829af07 # main
     with:
       app: viz-rt
     secrets:
