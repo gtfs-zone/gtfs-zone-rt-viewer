@@ -1,3 +1,15 @@
+## v0.33.0 (2026-12-27)
+
+### Feat
+
+- link the gtfs.zone data pages
+- **map**: show route badges, delay rings and stop alert markers
+
+### Fix
+
+- **deps**: update gtfs-zone-web-common to v11.1.1
+- **deps**: update gtfs-zone-web-common to v11.1.0
+
 ## v0.32.0 (2026-12-02)
 
 ### Feat
