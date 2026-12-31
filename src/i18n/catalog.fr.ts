@@ -3,8 +3,7 @@ import type { en } from './catalog.en';
 
 /** viz.rt.gtfs.zone's UI strings, in French. */
 export const fr: Translation<typeof en> = {
-  'app.title':
-    'viz.rt.gtfs.zone - Visualiseur GTFS Realtime rapide, gratuit et open source',
+  'app.title': 'Voir gratuitement un flux GTFS Realtime en direct | gtfs.zone',
   'app.alertTitle': 'Alerte de service {label} | viz.rt.gtfs.zone',
   'app.noWebgl':
     'La carte nécessite WebGL, que ce navigateur a désactivé ou ne prend pas en charge.',
@@ -65,19 +64,18 @@ export const fr: Translation<typeof en> = {
   'help.welcome.label': 'Bienvenue',
   'help.welcome.title': 'Bienvenue sur viz.rt.gtfs.zone',
   'help.welcome.lede':
-    "viz.rt.gtfs.zone affiche un flux GTFS Realtime sur une carte en direct. Chaque flux est récupéré et décodé dans votre navigateur. Rien de ce que vous chargez n'est envoyé nulle part.",
+    'Voir un flux GTFS Realtime sur une carte en direct. Gratuit et open source. Les flux sont décodés dans votre navigateur et les fichiers que vous ouvrez restent sur votre appareil.',
   'help.welcome.load': 'Charger un flux',
-  'help.welcome.loadText':
-    'Indiquez un flux GTFS horaire et ses flux temps réel.',
+  'help.welcome.loadText': 'Un horaire GTFS, ses flux temps réel, ou les deux.',
   'help.welcome.watch': 'Suivre les véhicules',
   'help.welcome.watchText':
-    'Les positions se mettent à jour sur la carte toutes les quelques secondes.',
+    'Les positions se mettent à jour toutes les 5 à 60 secondes, selon votre choix.',
   'help.welcome.predict': 'Vérifier les prévisions',
   'help.welcome.predictText':
-    "Les prévisions d'arrivée et le retard de chaque course.",
+    "Les heures d'arrivée et les retards issus des mises à jour de courses.",
   'help.welcome.disrupt': 'Repérer les perturbations',
   'help.welcome.disruptText':
-    "Les alertes de service en cours s'affichent à côté des lignes.",
+    'Les alertes de service à côté des lignes concernées.',
   'help.welcome.start': 'Commencer !',
 
   'help.about.blurb':
@@ -86,11 +84,11 @@ export const fr: Translation<typeof en> = {
     "GTFS Realtime est ce qu'un réseau publie à côté de ses horaires pour dire où sont ses véhicules en ce moment, quel est le retard de chaque course et ce qui est perturbé. Indiquez un flux GTFS horaire et ses flux temps réel, et la carte dessine le reste :",
   'help.about.routes': 'Les lignes et les arrêts des horaires',
   'help.about.vehicles':
-    'Les véhicules qui les parcourent, mis à jour toutes les quelques secondes',
+    'Les véhicules qui les parcourent, mis à jour toutes les 5 à 60 secondes',
   'help.about.predictions': "Les prévisions d'arrivée à chaque arrêt",
   'help.about.alerts': 'Les alertes de service en cours',
   'help.about.footer':
-    "Chaque flux est récupéré et décodé dans votre navigateur. Rien de ce que vous chargez n'est envoyé nulle part.",
+    'Gratuit et open source. Les flux sont décodés dans votre navigateur et les fichiers que vous ouvrez restent sur votre appareil.',
   'help.about.subject': 'Retour sur viz.rt.gtfs.zone',
   'help.about.sibling':
     'créer et modifier un flux GTFS horaire dans le navigateur',

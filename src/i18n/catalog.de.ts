@@ -3,8 +3,7 @@ import type { en } from './catalog.en';
 
 /** viz.rt.gtfs.zone's UI strings, in German. */
 export const de: Translation<typeof en> = {
-  'app.title':
-    'viz.rt.gtfs.zone - Schneller, kostenloser Open-Source-Viewer für GTFS Realtime',
+  'app.title': 'GTFS-Realtime-Feeds kostenlos live ansehen | gtfs.zone',
   'app.alertTitle': 'Betriebsmeldung {label} | viz.rt.gtfs.zone',
   'app.noWebgl':
     'Die Karte benötigt WebGL, das in diesem Browser deaktiviert ist oder nicht unterstützt wird.',
@@ -67,19 +66,18 @@ export const de: Translation<typeof en> = {
   'help.welcome.label': 'Willkommen',
   'help.welcome.title': 'Willkommen bei viz.rt.gtfs.zone',
   'help.welcome.lede':
-    'viz.rt.gtfs.zone zeigt einen GTFS-Realtime-Feed auf einer Live-Karte an. Jeder Feed wird in Ihrem Browser abgerufen und dekodiert. Nichts, was Sie laden, wird irgendwohin gesendet.',
+    'GTFS-Realtime-Feeds auf einer Live-Karte ansehen. Kostenlos und Open Source. Feeds werden in Ihrem Browser dekodiert, und geöffnete Dateien bleiben auf Ihrem Gerät.',
   'help.welcome.load': 'Feed laden',
   'help.welcome.loadText':
-    'Geben Sie einen GTFS-Fahrplanfeed und seine Echtzeit-Feeds an.',
+    'Ein GTFS-Fahrplan, seine Echtzeit-Feeds oder beides.',
   'help.welcome.watch': 'Fahrzeuge verfolgen',
   'help.welcome.watchText':
-    'Die Positionen werden auf der Karte alle paar Sekunden aktualisiert.',
+    'Die Positionen werden je nach Einstellung alle 5 bis 60 Sekunden aktualisiert.',
   'help.welcome.predict': 'Prognosen prüfen',
   'help.welcome.predictText':
-    'Die Ankunftsprognosen und die Verspätung jeder Fahrt.',
+    'Ankunftszeiten und Verspätungen aus den Fahrtaktualisierungen.',
   'help.welcome.disrupt': 'Störungen erkennen',
-  'help.welcome.disruptText':
-    'Aktuelle Betriebsmeldungen werden neben den Linien angezeigt.',
+  'help.welcome.disruptText': 'Betriebsmeldungen neben den betroffenen Linien.',
   'help.welcome.start': 'Los geht’s!',
 
   'help.about.blurb':
@@ -88,11 +86,11 @@ export const de: Translation<typeof en> = {
     'GTFS Realtime veröffentlicht ein Verkehrsunternehmen neben seinem Fahrplan, um mitzuteilen, wo seine Fahrzeuge gerade sind, wie verspätet jede Fahrt ist und was gestört ist. Geben Sie einen GTFS-Fahrplanfeed und seine Echtzeit-Feeds an, und die Karte zeichnet den Rest:',
   'help.about.routes': 'Die Linien und Haltestellen aus dem Fahrplan',
   'help.about.vehicles':
-    'Die Fahrzeuge, die sie befahren, alle paar Sekunden aktualisiert',
+    'Die Fahrzeuge, die sie befahren, alle 5 bis 60 Sekunden aktualisiert',
   'help.about.predictions': 'Die Ankunftsprognosen an jeder Haltestelle',
   'help.about.alerts': 'Die aktuellen Betriebsmeldungen',
   'help.about.footer':
-    'Jeder Feed wird in Ihrem Browser abgerufen und dekodiert. Nichts, was Sie laden, wird irgendwohin gesendet.',
+    'Kostenlos und Open Source. Feeds werden in Ihrem Browser dekodiert, und geöffnete Dateien bleiben auf Ihrem Gerät.',
   'help.about.subject': 'Feedback zu viz.rt.gtfs.zone',
   'help.about.sibling':
     'GTFS-Fahrplanfeeds im Browser erstellen und bearbeiten',
