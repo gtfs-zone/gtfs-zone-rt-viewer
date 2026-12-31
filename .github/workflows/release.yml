@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   release:
-    uses: gtfs-zone/.github/.github/workflows/release.yml@38c7fdb23e68243a3e71ecda845e3e9711c6bf0c # main
+    uses: gtfs-zone/.github/.github/workflows/release.yml@db11167f48c5860433947a69239ab3770b311d08 # main
     secrets:
       app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
