@@ -1,3 +1,9 @@
+## v0.34.0 (2026-12-31)
+
+### Feat
+
+- say what the viewer does in the title, intro and share image
+
 ## v0.33.0 (2026-12-27)
 
 ### Feat
