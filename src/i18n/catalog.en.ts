@@ -1,7 +1,6 @@
 /** viz.rt.gtfs.zone's UI strings, in English: the source of the keys. */
 export const en = {
-  'app.title':
-    'viz.rt.gtfs.zone - Fast, free, open source GTFS Realtime visualizer',
+  'app.title': 'View GTFS Realtime feeds on a live map, free | gtfs.zone',
   'app.alertTitle': 'Service alert {label} | viz.rt.gtfs.zone',
   'app.noWebgl':
     'The map needs WebGL, which this browser has turned off or does not support.',
@@ -61,18 +60,16 @@ export const en = {
   'help.welcome.label': 'Welcome',
   'help.welcome.title': 'Welcome to viz.rt.gtfs.zone',
   'help.welcome.lede':
-    'viz.rt.gtfs.zone shows a GTFS Realtime feed on a live map. Every feed is fetched and decoded in your browser. Nothing you load is uploaded anywhere.',
+    'View GTFS Realtime feeds on a live map. Free and open source. Feeds are decoded in your browser, and files you open stay on your device.',
   'help.welcome.load': 'Load a feed',
-  'help.welcome.loadText':
-    'Point it at a scheduled GTFS feed plus its realtime feeds.',
+  'help.welcome.loadText': 'A GTFS schedule, its realtime feeds, or both.',
   'help.welcome.watch': 'Watch vehicles move',
-  'help.welcome.watchText': 'Positions update every few seconds on the map.',
+  'help.welcome.watchText':
+    'Positions refresh every 5 to 60 seconds, as you choose.',
   'help.welcome.predict': 'Check predictions',
-  'help.welcome.predictText':
-    'Arrival predictions and how late each trip is running.',
+  'help.welcome.predictText': 'Arrival times and delays from trip updates.',
   'help.welcome.disrupt': 'Spot disruptions',
-  'help.welcome.disruptText':
-    'Active service alerts show up alongside the routes.',
+  'help.welcome.disruptText': 'Service alerts next to the routes they affect.',
   'help.welcome.start': 'Get started!',
 
   'help.about.blurb':
@@ -81,11 +78,11 @@ export const en = {
     'GTFS Realtime is what an agency publishes alongside its schedule to say where its vehicles are right now, how late each trip is running, and what is disrupted. Point this at a scheduled GTFS feed plus its realtime feeds and the map draws the rest:',
   'help.about.routes': 'Routes and stops from the schedule',
   'help.about.vehicles':
-    'Vehicles moving along them, updated every few seconds',
+    'Vehicles moving along them, updated every 5 to 60 seconds',
   'help.about.predictions': 'Arrival predictions at any stop',
   'help.about.alerts': 'Active service alerts',
   'help.about.footer':
-    'Every feed is fetched and decoded in your browser. Nothing you load is uploaded anywhere.',
+    'Free and open source. Feeds are decoded in your browser, and files you open stay on your device.',
   'help.about.subject': 'viz.rt.gtfs.zone feedback',
   'help.about.sibling': 'build and edit a GTFS schedule feed in the browser',
 
