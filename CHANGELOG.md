@@ -1,3 +1,9 @@
+## v0.34.1 (2027-01-02)
+
+### Fix
+
+- **deps**: update gtfs-zone-web-common to v16.0.0
+
 ## v0.34.0 (2026-12-31)
 
 ### Feat
