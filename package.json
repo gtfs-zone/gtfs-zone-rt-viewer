@@ -31,7 +31,7 @@
   "author": "gtfs.zone contributors",
   "license": "AGPL-3.0-or-later",
   "devDependencies": {
-    "@argos-ci/playwright": "^7.10.4",
+    "@argos-ci/playwright": "^8.0.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@types/geojson": "^7946.0.16",
